@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OM DARKUNDE | Elite Portfolio</title>
+  <style>
+    :root {
+      --bg-base: #060d19;
+      --bg-surface: #0d182a;
+      --accent: #29b6f6;
+      --accent-soft: #7dd3fc;
+      --accent-deep: #0284c7;
+      --text-main: #e6edf3;
+      --text-muted: #94a3b8;
+      --border-subtle: rgba(41, 182, 246, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at var(--glow-1-x, 15%) var(--glow-1-y, 12%), rgba(41, 182, 246, 0.18), transparent 38%),
+        radial-gradient(circle at var(--glow-2-x, 85%) var(--glow-2-y, 28%), rgba(2, 132, 199, 0.15), transparent 42%),
+        linear-gradient(rgba(41, 182, 246, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(41, 182, 246, 0.045) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    @media (pointer: fine) {
+      body, a, button, input {
+        cursor: none;
+      }
+    }
+
+    /* Fast, Responsive Custom Cursor System */
+    .cursor-dot,
+    .cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      border-radius: 50%;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      opacity: 0;
+      will-change: left, top, width, height, transform;
+      transition: opacity 0.15s ease, width 0.12s ease, height 0.12s ease, background-color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .cursor-dot {
+      width: 8px;
+      height: 8px;
+      background-color: var(--accent-soft);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .cursor-ring {
+      width: 32px;
+      height: 32px;
+      border: 1.5px solid rgba(41, 182, 246, 0.72);
+      background-color: rgba(41, 182, 246, 0.05);
+      box-shadow: 0 0 16px rgba(41, 182, 246, 0.24);
+    }
+
+    body.cursor-active .cursor-dot,
+    body.cursor-active .cursor-ring {
+      opacity: 1;
+    }
+
+    body.cursor-hover .cursor-ring {
+      width: 46px;
+      height: 46px;
+      border-color: var(--accent-soft);
+      background-color: rgba(41, 182, 246, 0.12);
+      box-shadow: 0 0 24px rgba(41, 182, 246, 0.42);
+    }
+
+    body.cursor-hover .cursor-dot {
+      transform: translate(-50%, -50%) scale(1.3);
+      background-color: #ffffff;
+    }
+
+    @media (pointer: coarse) {
+      .cursor-dot,
+      .cursor-ring {
+        display: none;
+      }
+    }
+
+    /* Top Scroll Progress Bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-soft), var(--accent-deep));
+      box-shadow: 0 0 14px rgba(41, 182, 246, 0.85);
+      z-index: 300;
+      transition: width 0.08s linear;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 16px 36px;
+      background-color: rgba(8, 18, 36, 0.86);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand {
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-decoration: none;
+      font-size: 1.05rem;
+      text-shadow: 0 0 14px rgba(41, 182, 246, 0.35);
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    nav a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.9rem;
+      position: relative;
+      transition: color 0.18s ease;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -3px;
+      width: 0%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-soft));
+      transition: width 0.18s ease;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--accent-soft);
+    }
+
+    nav a:hover::after,
+    nav a.active::after {
+      width: 100%;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 40px 24px 150px;
+      perspective: 1200px;
+    }
+
+    /* Keyframe Animations */
+    @keyframes heroFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes subtlePulseGlow {
+      0%, 100% {
+        text-shadow: 0 0 20px rgba(41, 182, 246, 0.35);
+      }
+      50% {
+        text-shadow: 0 0 34px rgba(125, 211, 252, 0.65);
+      }
+    }
+
+    @keyframes ambientWidgetGlow {
+      0%, 100% {
+        box-shadow: 0 0 22px rgba(41, 182, 246, 0.28), inset 0 0 12px rgba(41, 182, 246, 0.08);
+      }
+      50% {
+        box-shadow: 0 0 36px rgba(41, 182, 246, 0.48), inset 0 0 18px rgba(41, 182, 246, 0.15);
+      }
+    }
+
+    @keyframes dotBounce {
+      0%, 80%, 100% {
+        transform: translateY(0);
+        opacity: 0.45;
+      }
+      40% {
+        transform: translateY(-4px);
+        opacity: 1;
+      }
+    }
+
+    #intro {
+      padding: 54px 0 60px;
+      animation: heroFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    #intro h1 {
+      font-size: 2.75rem;
+      margin-bottom: 14px;
+      letter-spacing: -0.5px;
+    }
+
+    #intro h1 span {
+      color: var(--accent);
+      animation: subtlePulseGlow 3.5s ease-in-out infinite;
+    }
+
+    .interested-label {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+    }
+
+    .interested-desc {
+      color: #e2e8f0;
+      font-size: 1.08rem;
+    }
+
+    section {
+      margin-top: 44px;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    section h2 {
+      color: var(--accent);
+      font-size: 1.45rem;
+      margin-bottom: 14px;
+      text-shadow: 0 0 16px rgba(41, 182, 246, 0.24);
+    }
+
+    .card {
+      position: relative;
+      background: linear-gradient(145deg, rgba(14, 26, 46, 0.95), rgba(8, 16, 30, 0.93));
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 20px 24px;
+      color: #e2e8f0;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform 0.1s ease-out, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        340px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(41, 182, 246, 0.14),
+        transparent 68%
+      );
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.15s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(41, 182, 246, 0.45);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4), 0 0 20px rgba(41, 182, 246, 0.14);
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .item-row {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      transition: transform 0.14s ease;
+    }
+
+    .item-row:hover {
+      transform: translateX(4px);
+    }
+
+    .item-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .item-row:first-child {
+      padding-top: 0;
+    }
+
+    .item-details {
+      flex: 1;
+    }
+
+    .item-title {
+      font-weight: 600;
+      color: #f1f5f9;
+      display: block;
+    }
+
+    .item-meta {
+      color: var(--accent-soft);
+      font-size: 0.83rem;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .item-summary {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-top: 4px;
+      line-height: 1.48;
+    }
+
+    .item-row a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      flex-shrink: 0;
+      transition: color 0.15s ease;
+    }
+
+    .item-row a:hover {
+      color: var(--accent-soft);
+      text-decoration: underline;
+    }
+
+    .skill-line + .skill-line,
+    .edu-line + .edu-line,
+    .contact-line + .contact-line {
+      margin-top: 8px;
+    }
+
+    .skill-cat {
+      color: var(--accent-soft);
+      font-weight: 600;
+    }
+
+    .contact-line a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .contact-line a:hover {
+      color: var(--accent-soft);
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    /* Advanced Floating Chat Widget */
+    .chat-widget {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      width: 336px;
+      max-width: calc(100vw - 32px);
+      background-color: #091322;
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      overflow: hidden;
+      animation: ambientWidgetGlow 3.6s ease-in-out infinite;
+      z-index: 200;
+    }
+
+    .chat-header {
+      background: linear-gradient(90deg, var(--accent), var(--accent-deep));
+      color: #060d19;
+      font-weight: 700;
+      padding: 9px 12px;
+      font-size: 0.92rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chat-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chat-status {
+      font-size: 0.72rem;
+      font-weight: 600;
+      background-color: rgba(6, 13, 25, 0.16);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .clear-chat-btn {
+      background-color: rgba(6, 13, 25, 0.22);
+      color: #060d19;
+      border: none;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .clear-chat-btn:hover {
+      background-color: rgba(6, 13, 25, 0.36);
+    }
+
+    .quick-prompts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 8px 10px 6px;
+      background-color: #0b172a;
+      border-bottom: 1px solid rgba(41, 182, 246, 0.14);
+    }
+
+    .quick-btn {
+      background-color: rgba(41, 182, 246, 0.12);
+      color: var(--accent-soft);
+      border: 1px solid rgba(41, 182, 246, 0.3);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 0.74rem;
+      transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+    }
+
+    .quick-btn:hover {
+      background-color: var(--accent);
+      color: #060d19;
+      transform: translateY(-1px);
+    }
+
+    .chat-body {
+      height: 180px;
+      padding: 10px;
+      overflow-y: auto;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .msg {
+      padding: 7px 10px;
+      border-radius: 8px;
+      max-width: 92%;
+      word-wrap: break-word;
+      animation: heroFadeUp 0.2s ease both;
+    }
+
+    .msg-bot {
+      background-color: rgba(41, 182, 246, 0.11);
+      border-left: 2px solid var(--accent);
+      align-self: flex-start;
+    }
+
+    .msg-user {
+      background-color: rgba(255, 255, 255, 0.08);
+      align-self: flex-end;
+      color: #f8fafc;
+    }
+
+    .typing-dots {
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+      padding: 2px 0;
+    }
+
+    .typing-dots span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--accent-soft);
+      animation: dotBounce 1.1s infinite ease-in-out;
+    }
+
+    .typing-dots span:nth-child(2) {
+      animation-delay: 0.18s;
+    }
+
+    .typing-dots span:nth-child(3) {
+      animation-delay: 0.36s;
+    }
+
+    .chat-form {
+      display: flex;
+      background-color: #ffffff;
+    }
+
+    .chat-form input {
+      flex: 1;
+      border: none;
+      padding: 9px 10px;
+      color: #060d19;
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .chat-form button {
+      background-color: var(--accent-deep);
+      color: #ffffff;
+      border: none;
+      padding: 9px 14px;
+      font-weight: 600;
+      transition: background-color 0.15s ease;
+    }
+
+    .chat-form button:hover {
+      background-color: #0369a1;
+    }
+  </style>
+</head>
+<body>
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <header>
+    <a href="#intro" class="brand interactive-target">OM DARKUNDE</a>
+    <nav id="mainNav">
+      <a href="#intro" class="interactive-target active">Intro</a>
+      <a href="#about" class="interactive-target">About</a>
+      <a href="#skills" class="interactive-target">Skills</a>
+      <a href="#tech-stack" class="interactive-target">Tech</a>
+      <a href="#education" class="interactive-target">Edu</a>
+      <a href="#projects" class="interactive-target">Projects</a>
+      <a href="#experience" class="interactive-target">Experience</a>
+      <a href="#research" class="interactive-target">Research</a>
+      <a href="#certifications" class="interactive-target">Certs</a>
+      <a href="#contact" class="interactive-target">Contact</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="intro">
+      <h1>Hi, I'm <span>Om Darkunde</span></h1>
+      <p class="interested-label">Interested in:</p>
+      <p class="interested-desc">Full-Stack Web Development • Backend Engineering • Software Development</p>
+    </section>
+
+    <section id="about">
+      <h2>About Me</h2>
+      <div class="card tilt-card">
+        <p>
+          B.Tech Computer Engineering graduate (2026, CGPA 8.47/10) from MIT Academy of Engineering with Web Developer internship experience at Gustovalley Technovations Limited and full-stack projects built with JavaScript, React.js, Node.js, Express.js, PostgreSQL and MongoDB.
+        </p>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Technical Skills</h2>
+      <div class="card tilt-card">
+        <p class="skill-line"><span class="skill-cat">Languages:</span> JavaScript (ES6+)</p>
+        <p class="skill-line"><span class="skill-cat">Frontend &amp; UI:</span> HTML, CSS, React.js, Tailwind CSS and Chart.js</p>
+        <p class="skill-line"><span class="skill-cat">Backend &amp; Auth:</span> Node.js, Express.js, REST APIs, JWT, express-session, PDFKit and json2csv</p>
+        <p class="skill-line"><span class="skill-cat">Databases &amp; Cloud:</span> PostgreSQL, MongoDB, Mongoose, Supabase and Render</p>
+        <p class="skill-line"><span class="skill-cat">Data Formats:</span> JSON and CSV</p>
+      </div>
+    </section>
+
+    <section id="tech-stack">
+      <h2>Technology Stack</h2>
+      <div class="card tilt-card">
+        <p>JavaScript (ES6+), React.js, Tailwind CSS, Chart.js, Node.js, Express.js, REST APIs, JWT, express-session, PostgreSQL, MongoDB, Mongoose, Supabase, Render, PDFKit and json2csv</p>
+      </div>
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+      <div class="card tilt-card">
+        <p class="edu-line"><strong>B.Tech Computer Engineering</strong> — MIT Academy of Engineering, Alandi (CGPA: 8.47/10, 2022–2026)</p>
+        <p class="edu-line">12th Dr. N. J. Paulbudhe College (86%)</p>
+        <p class="edu-line">10th Dr. N. J. Paulbudhe Vidyalaya (77%)</p>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="card tilt-card">
+        <div class="item-row">
+          <div class="item-details">
+            <span class="item-title">Student Based Management System</span>
+            <span class="item-meta">Node.js, Express.js, PostgreSQL, Supabase, Render and JavaScript | Dec 2025 – May 2026</span>
+            <p class="item-summary">Role-based Admin/Student access, PostgreSQL schema across 127 student records, automated attendance/SGPA/CGPA tracking, Chart.js views and batch PDF/CSV reports.</p>
+          </div>
+          <a href="https://drive.google.com/file/d/1crT3VNNl8UscLa96vrkNv7ZIw0msNxKV/view" target="_blank" rel="noopener noreferrer" class="interactive-target">View</a>
+        </div>
+        <div class="item-row">
+          <div class="item-details">
+            <span class="item-title">Job Hunt Full-Stack Web Application</span>
+            <span class="item-meta">HTML, CSS, JavaScript, Node.js, Express.js, MongoDB and JWT | Jul 2024 – Dec 2024</span>
+            <p class="item-summary">4-member college exhibition project with JWT role auth, OTP recovery, &lt;200ms API test response times and workflows tested on 1,000 users and 5,000 job postings.</p>
+          </div>
+          <a href="https://drive.google.com/file/d/1axt2imeOPn3OOvfz0XdYKYtNCq_mN6oZ/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="interactive-target">View</a>
+        </div>
+        <div class="item-row">
+          <div class="item-details">
+            <span class="item-title">Air Quality Measurement for Plants (CO<sub>2</sub>)</span>
+            <span class="item-meta">JavaScript, JSON and CSV | Jun 2024 – May 2025</span>
+            <p class="item-summary">60-second JSON/CSV telemetry pipeline over a 72-hour continuous run with zero dropped records and 400–1,200 ppm threshold monitoring (&gt;1,000 ppm alerts).</p>
+          </div>
+          <a href="https://drive.google.com/file/d/1zRyzmwyXGyxKEsuhb9DCMUzD9PbEykEH/view" target="_blank" rel="noopener noreferrer" class="interactive-target">View</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2>Work Experience</h2>
+      <div class="card tilt-card">
+        <div class="item-row">
+          <div class="item-details">
+            <span class="item-title">Gustovalley Technovations Limited — Web Developer Intern</span>
+            <span class="item-meta">Jul 2025 – Dec 2025 | Pune</span>
+            <p class="item-summary">Built JWT/RBAC REST APIs across 3 roles in Node.js &amp; Express.js, 5+ React.js &amp; Tailwind CSS UI screens, Mongoose/MongoDB models and validation/error middleware.</p>
+          </div>
+          <a href="https://drive.google.com/file/d/13hyQdPZFSA9PXUHk5NVkTIoRTk2Oo-Lk/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="interactive-target">View</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="research">
+      <h2>Research</h2>
+      <div class="card tilt-card">
+        <div class="item-row">
+          <div class="item-details">
+            <span class="item-title">Air Quality Measurement for Plants (CO<sub>2</sub>) Project Research Paper</span>
+            <span class="item-meta">1st International Conference TIMES-2K26 | Mar 13–14, 2026</span>
+            <p class="item-summary">Co-authored and presented CO<sub>2</sub> telemetry and threshold findings (400–1,200 ppm; &gt;1,000 ppm alerts) at Dattakala Group of Institutions (with SPPU &amp; USTP).</p>
+          </div>
+          <a href="https://drive.google.com/file/d/1zRyzmwyXGyxKEsuhb9DCMUzD9PbEykEH/view" target="_blank" rel="noopener noreferrer" class="interactive-target">View</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="certifications">
+      <h2>Achievements &amp; Certifications</h2>
+      <div class="card tilt-card">
+        <div class="item-row">
+          <div class="item-details">
+            <span class="item-title">Dattakala Group of Institutions Conference Paper Publication Certificate</span>
+            <span class="item-meta">TIMES-2K26 | Cert. No. DGOI-TIMES/2025-26/27018</span>
+          </div>
+          <a href="https://drive.google.com/file/d/1vn3xOjnWUzURmLm0h3P4EPSXAn3gy-6n/view" target="_blank" rel="noopener noreferrer" class="interactive-target">View</a>
+        </div>
+        <div class="item-row">
+          <div class="item-details">
+            <span class="item-title">Cisco Introduction to Networks Certification Program Certificate</span>
+            <span class="item-meta">Cisco Networking Academy (CCNA)</span>
+          </div>
+          <a href="https://drive.google.com/file/d/1v0tFUyMFo2kclZHMT0fNcwkFsmXtJ4Ok/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="interactive-target">View</a>
+        </div>
+        <div class="item-row">
+          <div class="item-details">
+            <span class="item-title">Swayam NPTEL Cloud Computing Certification Certificate</span>
+            <span class="item-meta">Score: 80%</span>
+          </div>
+          <a href="https://drive.google.com/file/d/1n47tEo_n874Dc9vXW9TsfcNFMloac8g9/view" target="_blank" rel="noopener noreferrer" class="interactive-target">View</a>
+        </div>
+        <div class="item-row">
+          <div class="item-details">
+            <span class="item-title">Infosys Springboard Employability Skills Development Program Certificate</span>
+            <span class="item-meta">Infosys Foundation (Aspire For Her InSPIRE)</span>
+          </div>
+          <a href="https://drive.google.com/file/d/1PyKfsJpijFjCcDnJtaAwlbYFjUOS1qQ2/view" target="_blank" rel="noopener noreferrer" class="interactive-target">View</a>
+        </div>
+        <div class="item-row">
+          <div class="item-details">
+            <span class="item-title">Anthropic: AI Fluency: Frameworks and Foundations Certificate</span>
+          </div>
+          <a href="https://drive.google.com/file/d/1no_06rycSDoahlSZvYGdzW6_FOF-eE37/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="interactive-target">View</a>
+        </div>
+        <div class="item-row">
+          <div class="item-details">
+            <span class="item-title">Red Hat Training: System Administration II Certificate</span>
+            <span class="item-meta">RH134 RHA, Ver. 8.2 (40 hrs, Apr 2025)</span>
+          </div>
+          <a href="https://drive.google.com/file/d/1JZcd5sNpyxKl62Hh44iQgkwpvkyG4t2G/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="interactive-target">View</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact Information</h2>
+      <div class="card tilt-card">
+        <p class="contact-line">Email: <a href="mailto:darkundeom27@gmail.com" class="interactive-target">darkundeom27@gmail.com</a></p>
+        <p class="contact-line">Phone: +91-7219179370</p>
+        <p class="contact-line">LinkedIn: <a href="https://www.linkedin.com/in/om-darkunde23" target="_blank" rel="noopener noreferrer" class="interactive-target">linkedin.com/in/om-darkunde23</a></p>
+        <p class="contact-line">Location: Pune, India</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 OM DARKUNDE
+  </footer>
+
+  <aside class="chat-widget" aria-label="Ask Me Assistant">
+    <div class="chat-header">
+      <span>Ask Me &#129302;</span>
+      <div class="chat-controls">
+        <span class="chat-status">Smart Mode</span>
+        <button type="button" class="clear-chat-btn interactive-target" id="clearChatBtn" title="Clear chat">Clear</button>
+      </div>
+    </div>
+    <div class="quick-prompts">
+      <button type="button" class="quick-btn interactive-target" data-q="What are Om's skills and tech stack?">Skills &amp; Stack</button>
+      <button type="button" class="quick-btn interactive-target" data-q="Tell me about Om's education">Education</button>
+      <button type="button" class="quick-btn interactive-target" data-q="What work experience and projects did Om do?">Experience &amp; Projects</button>
+      <button type="button" class="quick-btn interactive-target" data-q="How can I contact Om?">Contact</button>
+    </div>
+    <div class="chat-body" id="chatBody">
+      <div class="msg msg-bot">
+        Hi! Ask me about Om's skills, tech stack, education, experience, projects, certifications and contact info.
+      </div>
+    </div>
+    <form class="chat-form" id="chatForm">
+      <input type="text" id="chatInput" class="interactive-target" placeholder="Ask a question..." autocomplete="off" />
+      <button type="submit" class="interactive-target">Send</button>
+    </form>
+  </aside>
+
+  <script>
+    // 1. Fast Custom Cursor System
+    const cursorDot = document.getElementById("cursorDot");
+    const cursorRing = document.getElementById("cursorRing");
+    let mouseX = -100;
+    let mouseY = -100;
+    let ringX = -100;
+    let ringY = -100;
+
+    window.addEventListener("mousemove", (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      document.body.classList.add("cursor-active");
+      cursorDot.style.left = mouseX + "px";
+      cursorDot.style.top = mouseY + "px";
+    }, { passive: true });
+
+    document.addEventListener("mouseleave", () => {
+      document.body.classList.remove("cursor-active");
+    });
+
+    function animateCursorRing() {
+      ringX += (mouseX - ringX) * 0.42;
+      ringY += (mouseY - ringY) * 0.42;
+      cursorRing.style.left = ringX + "px";
+      cursorRing.style.top = ringY + "px";
+      requestAnimationFrame(animateCursorRing);
+    }
+    animateCursorRing();
+
+    const interactiveEls = document.querySelectorAll("a, button, input, .item-row, .interactive-target");
+    interactiveEls.forEach((el) => {
+      el.addEventListener("mouseenter", () => document.body.classList.add("cursor-hover"));
+      el.addEventListener("mouseleave", () => document.body.classList.remove("cursor-hover"));
+    });
+
+    // 2. Scroll Progress Bar + Ambient Background Parallax + Nav Scroll Spy
+    const scrollProgress = document.getElementById("scrollProgress");
+    const allSections = document.querySelectorAll("main section");
+    const navLinks = document.querySelectorAll("#mainNav a");
+
+    function handleScrollEffects() {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const percent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      scrollProgress.style.width = percent + "%";
+
+      const shiftX = 15 + (percent * 0.18);
+      const shiftY = 12 + (percent * 0.25);
+      document.body.style.setProperty("--glow-1-x", shiftX + "%");
+      document.body.style.setProperty("--glow-1-y", shiftY + "%");
+
+      let currentId = "intro";
+      allSections.forEach((sec) => {
+        const topOffset = sec.offsetTop - 160;
+        if (scrollTop >= topOffset) {
+          currentId = sec.id;
+        }
+      });
+      navLinks.forEach((link) => {
+        link.classList.toggle("active", link.getAttribute("href") === "#" + currentId);
+      });
+    }
+
+    window.addEventListener("scroll", handleScrollEffects, { passive: true });
+    handleScrollEffects();
+
+    // 3. Staggered Section Reveal on Scroll
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry, index) => {
+          if (entry.isIntersecting) {
+            setTimeout(() => {
+              entry.target.classList.add("is-visible");
+            }, index * 60);
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    allSections.forEach((sec) => revealObserver.observe(sec));
+
+    // 4. 3D Card Tilt + Cursor Spotlight Effect
+    const tiltCards = document.querySelectorAll(".tilt-card");
+    tiltCards.forEach((card) => {
+      card.addEventListener("mousemove", (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * -4;
+        const rotateY = ((x - centerX) / centerX) * 4;
+
+        card.style.setProperty("--mouse-x", x + "px");
+        card.style.setProperty("--mouse-y", y + "px");
+        card.style.transform = `perspective(900px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-2px)`;
+      });
+
+      card.addEventListener("mouseleave", () => {
+        card.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0)";
+      });
+    });
+
+    // 5. Smart Knowledge-Based Assistant with Typing Indicator
+    const chatForm = document.getElementById("chatForm");
+    const chatInput = document.getElementById("chatInput");
+    const chatBody = document.getElementById("chatBody");
+    const quickBtns = document.querySelectorAll(".quick-btn");
+    const clearChatBtn = document.getElementById("clearChatBtn");
+
+    const welcomeMessage =
+      "Hi! Ask me about Om's skills, tech stack, education, experience, projects, certifications and contact info.";
+
+    const knowledgeBase = [
+      {
+        keywords: ["skill", "tech", "stack", "node", "react", "database", "mongo", "postgres", "js", "javascript", "tailwind", "supabase", "render", "jwt", "chart"],
+        answer:
+          "Skills & Stack: JavaScript (ES6+), HTML, CSS, React.js, Tailwind CSS, Chart.js, Node.js, Express.js, REST APIs, JWT, express-session, PDFKit, json2csv, PostgreSQL, MongoDB, Mongoose, Supabase, Render, JSON and CSV."
+      },
+      {
+        keywords: ["education", "cgpa", "college", "school", "mitaoe", "12th", "10th", "paulbudhe", "grade", "alandi"],
+        answer:
+          "Education: B.Tech Computer Engineering at MIT Academy of Engineering, Alandi (CGPA 8.47/10, 2022–2026), 12th (86%) and 10th (77%)."
+      },
+      {
+        keywords: ["intern", "gustovalley", "experience", "work"],
+        answer:
+          "Experience: Web Developer Intern at Gustovalley Technovations Limited (Jul 2025 – Dec 2025, Pune) — JWT/RBAC REST APIs, React.js & Tailwind CSS UI and MongoDB/Mongoose."
+      },
+      {
+        keywords: ["project", "research", "paper", "air quality", "job hunt", "student", "management", "co2", "times"],
+        answer:
+          "Projects & Research: Student Based Management System, Job Hunt Full-Stack Web Application and Air Quality Measurement for Plants (CO2) (presented at TIMES-2K26)."
+      },
+      {
+        keywords: ["cert", "nptel", "cisco", "infosys", "dattakala", "anthropic", "red hat", "redhat", "achievement", "ccna"],
+        answer:
+          "Certifications: TIMES-2K26 Conference Paper Certificate, Cisco CCNA Introduction to Networks, NPTEL SWAYAM Cloud Computing (80%), Infosys Foundation InSPIRE, Anthropic AI Fluency and Red Hat System Administration II."
+      },
+      {
+        keywords: ["contact", "email", "mail", "phone", "location", "pune", "reach", "linkedin"],
+        answer:
+          "Contact: darkundeom27@gmail.com | +91-7219179370 | linkedin.com/in/om-darkunde23 | Pune, India."
+      },
+      {
+        keywords: ["about", "who", "interested", "role", "developer", "graduate", "backend", "full-stack", "fullstack"],
+        answer:
+          "Om Darkunde is a 2026 Computer Engineering graduate (8.47/10 CGPA) from MITAOE with full-stack development and internship experience."
+      }
+    ];
+
+    function generateReply(query) {
+      const normalized = query.toLowerCase();
+      for (const entry of knowledgeBase) {
+        if (entry.keywords.some((kw) => normalized.includes(kw))) {
+          return entry.answer;
+        }
+      }
+      return "Ask me about Om's skills, stack, education, experience, projects, certifications and contact details.";
+    }
+
+    function appendMessage(text, sender) {
+      const bubble = document.createElement("div");
+      bubble.className = "msg " + (sender === "user" ? "msg-user" : "msg-bot");
+      bubble.textContent = text;
+      chatBody.appendChild(bubble);
+      chatBody.scrollTop = chatBody.scrollHeight;
+      return bubble;
+    }
+
+    function showTypingIndicator() {
+      const bubble = document.createElement("div");
+      bubble.className = "msg msg-bot";
+      bubble.innerHTML = '<div class="typing-dots"><span></span><span></span><span></span></div>';
+      chatBody.appendChild(bubble);
+      chatBody.scrollTop = chatBody.scrollHeight;
+      return bubble;
+    }
+
+    function sendQuery(text) {
+      const trimmed = text.trim();
+      if (!trimmed) return;
+      appendMessage(trimmed, "user");
+      const typingBubble = showTypingIndicator();
+
+      setTimeout(() => {
+        typingBubble.remove();
+        appendMessage(generateReply(trimmed), "bot");
+      }, 320);
+    }
+
+    chatForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      sendQuery(chatInput.value);
+      chatInput.value = "";
+    });
+
+    quickBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        sendQuery(btn.getAttribute("data-q"));
+      });
+    });
+
+    clearChatBtn.addEventListener("click", () => {
+      chatBody.innerHTML = "";
+      appendMessage(welcomeMessage, "bot");
+    });
+  </script>
+</body>
+</html>
